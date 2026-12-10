@@ -29,7 +29,11 @@ catch (NcuException ex) when (ex.InnerException is PlcException plcException) {
 catch (NcuException ex) when (ex.InnerException is NckException nckException) {
     if (nckException.Code == NckStatusCode.Timeout)
         Console.WriteLine("The NCK does not answer.");
+    else if (nckException.Code == NckStatusCode.SocketError)
+        Console.WriteLine("The NCK refuses the connection.");
 }
+
+
 
 // DOC
 try {

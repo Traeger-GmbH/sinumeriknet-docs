@@ -28,7 +28,11 @@ Catch ex As NcuException When TypeOf ex.InnerException Is PlcException
     End If
 Catch ex As NcuException When TypeOf ex.InnerException Is NckException
     Dim nckException = CType(ex.InnerException, NckException)
-    If nckException.Code = NckStatusCode.Timeout Then Console.WriteLine("The NCK does not answer.")
+    If nckException.Code = NckStatusCode.Timeout Then
+        Console.WriteLine("The NCK does not answer.")
+    ElseIf nckException.Code = NckStatusCode.SocketError Then
+        Console.WriteLine("The NCK refuses the connection.")
+    End If
 End Try
 
 'DOC
