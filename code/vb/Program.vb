@@ -2,7 +2,7 @@
 Imports Sinumerik.Advanced
 
 ' DOC
-Dim client = New SinumerikDevice("192.168.0.131")
+Dim client = New SinumerikDevice("192.168.0.80")
 
 ' DOC
 client.Connect();
@@ -14,7 +14,7 @@ client.Connect();
 client.Disconnect()
 
 ' DOC
-Using var client = new SinumerikClient("s840d.sl://192.168.0.131"))
+Using var client = new SinumerikClient("s840d.sl://192.168.0.80"))
     client.Connect()
     ' Your code to interact with the controller.
 End Using
@@ -117,7 +117,7 @@ Dim ncFileToDownload = NcFile.Create(
 client.Download("MY_PROGRAM", ncFileToDownload)
 
 //DOC
-Using client = New SinumerikClient("s840d.sl://192.168.0.131")
+Using client = New SinumerikClient("s840d.sl://192.168.0.80")
     client.Connect()
     client.SubscribeEvents(AddressOf HandleEvents)
 
@@ -167,7 +167,7 @@ SinumerikNet.Advanced.Licenser.LicenseKey = "<insert your license code here>"
 
 //DOC
 Try
-    Dim client = New SinumerikClient("s840d.sl://192.168.0.131")
+    Dim client = New SinumerikClient("s840d.sl://192.168.0.80")
     client.Connect()
     
     Dim value = client.ReadValue("/Channel/MachineAxis/measPos1[u1, 1]")

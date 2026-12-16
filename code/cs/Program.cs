@@ -2,7 +2,7 @@
 using Sinumerik.Advanced;
 
 // DOC
-client = new SinumerikClient("s840d.sl://192.168.0.131");
+client = new SinumerikClient("s840d.sl://192.168.0.80");
 
 // DOC
 client.Connect();
@@ -14,7 +14,7 @@ client.Connect();
 client.Disconnect();
 
 // DOC
-using (var client = new SinumerikClient("s840d.sl://192.168.0.131")) {
+using (var client = new SinumerikClient("s840d.sl://192.168.0.80")) {
     client.Connect();    
     // Your code to interact with the controller.
 }
@@ -117,7 +117,7 @@ var ncFileToDownload = NcFile.Create(
 client.Download("MY_PROGRAM", ncFileToDownload);
 
 // DOC
-using (var client = new SinumerikClient("s840d.sl://192.168.0.131"))
+using (var client = new SinumerikClient("s840d.sl://192.168.0.80"))
 {
     client.Connect();
     client.SubscribeEvents(HandleEvents);
@@ -168,7 +168,7 @@ SinumerikNet.Advanced.Licenser.LicenseKey = "<insert your license code here>";
 // DOC
 try
 {
-    var client = new SinumerikClient("s840d.sl://192.168.0.131");
+    var client = new SinumerikClient("s840d.sl://192.168.0.80");
     client.Connect();
     
     var value = client.ReadValue("/Channel/MachineAxis/measPos1[u1, 1]");
