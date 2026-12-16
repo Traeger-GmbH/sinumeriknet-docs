@@ -1,20 +1,20 @@
 'DOC
-Dim setup = New NckPowerLineTraceSetup()
+Dim setup = New NckServoTraceSetup()
 setup.Trace1.Enable( _
-        axis:=NckPowerLineTrace.TraceAxis.X1, _
-        signal:=NckPowerLineTrace.TraceSignal.ActualValueMeasuringSystem1)
+        axis:=NckServoTrace.TraceAxis.Axis1, _
+        signal:=NckServoTrace.TraceSignal.ActualValueMeasuringSystem1)
 setup.Duration = 1000
 
-Dim loadedSetup = NckTraceSetup.Load(Of NckPowerLineTraceSetup)("C:\Data\X1.SVT")
+Dim loadedSetup = NckTraceSetup.Load(Of NckServoTraceSetup)("C:\Data\X1.SVT")
 
 'DOC
-Dim session = NckTraceSetup.Load(Of NckSolutionLineTraceSetup)("C:\Data\session.xml")
+Dim session = NckTraceSetup.Load(Of NckOperateTraceSetup)("C:\Data\session.xml")
 Dim data As NckTraceData = client.RecordTrace(session)
 
 'DOC
-Dim session = New NckSolutionLineTraceSetup()
+Dim session = New NckOperateTraceSetup()
 session.Capture.SampleRate.Ipo1SampleRate = 0.004
-session.Capture.Signals.Add(New NckSolutionLineTraceCapture.SignalSettings With { _
+session.Capture.Signals.Add(New NckOperateTraceCapture.SignalSettings With { _
     .Name = "/Channel/MachineAxis/measPos1[u1, 1]", _
     .DataType = "double" _
 })
@@ -24,7 +24,7 @@ trigger.UseStopTrigger = True
 
 Dim condition = trigger.StopTrigger.Condition
 condition.Name = "/Channel/MachineAxis/measPos1[u1, 1]"
-condition.Mode = NckSolutionLineTraceCapture.TriggerSettings.TriggerConditionMode.GreaterOrEqual
+condition.Mode = NckOperateTraceCapture.TriggerSettings.TriggerConditionMode.GreaterOrEqual
 condition.Level = 100
 
 'DOC

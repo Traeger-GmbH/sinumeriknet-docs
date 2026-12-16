@@ -1,20 +1,20 @@
 // DOC
-var setup = new NckPowerLineTraceSetup();
+var setup = new NckServoTraceSetup();
 setup.Trace1.Enable(
-        axis: NckPowerLineTrace.TraceAxis.X1,
-        signal: NckPowerLineTrace.TraceSignal.ActualValueMeasuringSystem1);
+        axis: NckServoTrace.TraceAxis.Axis1,
+        signal: NckServoTrace.TraceSignal.ActualValueMeasuringSystem1);
 setup.Duration = 1000;
 
-var loadedSetup = NckTraceSetup.Load<NckPowerLineTraceSetup>(@"C:\Data\X1.SVT");
+var loadedSetup = NckTraceSetup.Load<NckServoTraceSetup>(@"C:\Data\X1.SVT");
 
 // DOC
-var session = NckTraceSetup.Load<NckSolutionLineTraceSetup>(@"C:\Data\session.xml");
+var session = NckTraceSetup.Load<NckOperateTraceSetup>(@"C:\Data\session.xml");
 NckTraceData data = client.RecordTrace(session);
 
 // DOC
-var session = new NckSolutionLineTraceSetup();
+var session = new NckOperateTraceSetup();
 session.Capture.SampleRate.Ipo1SampleRate = 0.004;
-session.Capture.Signals.Add(new NckSolutionLineTraceCapture.SignalSettings {
+session.Capture.Signals.Add(new NckOperateTraceCapture.SignalSettings {
     Name = "/Channel/MachineAxis/measPos1[u1, 1]",
     DataType = "double"
 });
@@ -24,7 +24,7 @@ trigger.UseStopTrigger = true;
 
 var condition = trigger.StopTrigger.Condition;
 condition.Name = "/Channel/MachineAxis/measPos1[u1, 1]";
-condition.Mode = NckSolutionLineTraceCapture.TriggerSettings.TriggerConditionMode.GreaterOrEqual;
+condition.Mode = NckOperateTraceCapture.TriggerSettings.TriggerConditionMode.GreaterOrEqual;
 condition.Level = 100;
 
 // DOC
